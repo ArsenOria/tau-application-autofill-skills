@@ -1,0 +1,7 @@
+{
+  "script": "skills/application-field-map/scripts/map_fields.py",
+  "args": [
+    "input.json"
+  ],
+  "expected": "expected.md"
+}

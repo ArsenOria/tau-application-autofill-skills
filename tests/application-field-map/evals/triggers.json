@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Dry-run application autofill using the approved facts in this field inventory.",
+    "Map the exact application field IDs in my local JSON to approved values.",
+    "Show each mapped job application field with the source ID for its fact."
+  ],
+  "should_not_trigger": [
+    "Fill this open browser form for me and submit it.",
+    "Draft a fresh screening-question answer from my resume.",
+    "Build a list of the fields I need to check manually without showing profile values."
+  ]
+}

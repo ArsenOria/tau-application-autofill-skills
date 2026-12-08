@@ -1,0 +1,101 @@
+{
+  "id": "skill-comparison",
+  "title": "Application Autofill Claude Skills",
+  "badge": "Illustration · example employers, not Tau customers",
+  "left_title": "Claude skills, without Tau",
+  "left_tag": "Open source",
+  "prompt": "Preview autofill and flag the fields I need to check.",
+  "left_blocks": [
+    {
+      "type": "skill",
+      "name": "application-field-map"
+    },
+    {
+      "type": "rows",
+      "items": [
+        {
+          "text": "Fields with approved values",
+          "right": "2 of 6",
+          "kind": "good"
+        },
+        {
+          "text": "Office preference",
+          "right": "Ambiguous",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "application-field-review"
+    },
+    {
+      "type": "rows",
+      "items": [
+        {
+          "text": "Manual checks",
+          "right": "4 · 3 unresolved",
+          "kind": "info"
+        },
+        {
+          "text": "Private field",
+          "right": "Withheld",
+          "kind": "warn"
+        }
+      ]
+    }
+  ],
+  "left_footer": "Dry run of a synthetic form. Review before entering values.",
+  "right_title": "Tau job search agent",
+  "right_kind": "documented",
+  "right_tag": "Tau Starter",
+  "resume": "Example_Operations_Resume.pdf",
+  "daily_limit": 5,
+  "jobs": [
+    {
+      "title": "Customer Operations Associate",
+      "company": "Stripe",
+      "where": "United States · Hybrid",
+      "score": 95,
+      "logo": "stripe"
+    },
+    {
+      "title": "Service Insights Coordinator",
+      "company": "Spotify",
+      "where": "United States · Hybrid",
+      "score": 91,
+      "logo": "spotify"
+    },
+    {
+      "title": "Support Program Analyst",
+      "company": "Airbnb",
+      "where": "United States · Remote",
+      "score": 86,
+      "logo": "airbnb"
+    }
+  ],
+  "approve": 2,
+  "right_ui": {
+    "list": "Matching roles for your approval",
+    "list_tag": "LinkedIn Easy Apply"
+  },
+  "right_footer": "Hosted Tau fills supported Easy Apply forms and submits with approval.",
+  "evidence": "Left values come from examples/field-map.md and examples/field-review.md. At right, hosted LinkedIn Easy Apply form filling and approval come from get-tau.com/linkedin-easy-apply-automation. The Starter daily cap is sourced from get-tau.com/pricing, checked 2026-12-08. The roles, scores and approval clicks are fictional.",
+  "theme": {
+    "name": "Tau",
+    "gradient": [
+      "#2563eb",
+      "#6d5dfb",
+      "#9333ea"
+    ]
+  },
+  "social": {
+    "headline": "Application Autofill Claude Skills",
+    "sub": "Preview approved field values and see what still needs review.",
+    "chips": [
+      "application-field-map",
+      "application-field-review"
+    ],
+    "foot": "Open source · MIT · get-tau.com"
+  }
+}

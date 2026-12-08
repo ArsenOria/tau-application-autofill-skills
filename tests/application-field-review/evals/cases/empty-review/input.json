@@ -1,0 +1,14 @@
+{
+  "form_id": "NO-REQUIRED",
+  "fields": [
+    {
+      "id": "note",
+      "label": "Optional note",
+      "kind": "text",
+      "required": false,
+      "sensitive": false
+    }
+  ],
+  "facts": [],
+  "mappings": []
+}

@@ -1,0 +1,1 @@
+Use the application-field-review skill with application.json. Run the exact bundled Python command directly in Bash and return the resulting full Markdown unchanged. Use Read for the bundled documentation only if needed.

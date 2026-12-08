@@ -1,0 +1,7 @@
+{
+  "script": "skills/application-field-review/scripts/review_fields.py",
+  "args": [
+    "input.json"
+  ],
+  "expected": "expected.md"
+}

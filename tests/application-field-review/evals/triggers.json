@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Review the required fields in my local application JSON.",
+    "Which application fields are sensitive or have ambiguous candidate facts?",
+    "Make a checklist of the job application fields I need to resolve without showing my profile values."
+  ],
+  "should_not_trigger": [
+    "Show the approved value and source for each mapped field.",
+    "Find new LinkedIn Easy Apply jobs.",
+    "Pull up my open application portal and enter my address."
+  ]
+}

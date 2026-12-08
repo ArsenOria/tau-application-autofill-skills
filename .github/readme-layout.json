@@ -1,0 +1,143 @@
+{
+  "brand": "Tau",
+  "brand_url": "https://get-tau.com",
+  "accent": "6d5dfb",
+  "logos": {
+    "light": "assets/brand/wordmark-light.svg",
+    "dark": "assets/brand/wordmark-dark.svg"
+  },
+  "connected": true,
+  "connection_url": "https://get-tau.com/pricing",
+  "license": "MIT",
+  "install_github": "Run these at the Claude Code prompt. The marketplace adds both skills under one plugin.",
+  "install_update": "Pull the latest commit (or re-download), then refresh the marketplace and rerun the quick start to confirm the output still matches the examples.",
+  "sponsor": "Tau maintains these MIT-licensed skills. You can support the project by starring it or sharing a synthetic example of a mapping or review issue.",
+  "official_related": true,
+  "keyword": "Application autofill",
+  "title": "Tau - Job Application Autofill Claude Skills",
+  "subscription": "Starter ($49/month) supports up to 5 applications a day and 100 a month. Pro ($99/month) supports up to 10 a day and 300 a month. Max ($199/month) supports up to 15 a day. You approve each application by default and can enable Autopilot on Pro and Max. The card-required 5-day free trial supports up to 5 a day on every plan. Prices exclude tax.",
+  "marketplace": {
+    "name": "tau-application-autofill",
+    "plugin": "tau-application-autofill",
+    "version": "0.1.0",
+    "author": "Tau (Oria One Inc.)",
+    "description": "Map approved local profile facts to application fields and prioritize manual review.",
+    "github_repo": "ArsenOria/tau-application-autofill-skills",
+    "published": true
+  },
+  "install_extracted": "Download or clone this repository. Add the repository root as a local marketplace, then install the plugin. See the [example inputs and installed runs](examples/README.md).",
+  "install_package": "For a client supporting individual skill uploads, zip one skill folder with this repository's LICENSE and NOTICE. Keep its SKILL.md, scripts and references together.",
+  "intro": "Preview how approved facts map to job application fields and build a manual review list with open-source Claude skills from",
+  "alt": "A synthetic application inventory shows scoped mappings and manual review counts alongside an illustration of the separate Tau LinkedIn Easy Apply service.",
+  "capabilities": [
+    [
+      "Map supplied field IDs to facts you approved for that form and field",
+      true,
+      true
+    ],
+    [
+      "Flag required, ambiguous and sensitive fields for manual review",
+      true,
+      true
+    ],
+    [
+      "Fill supported LinkedIn Easy Apply forms from your resume and prior answers",
+      false,
+      true
+    ],
+    [
+      "Submit approved Easy Apply applications from your LinkedIn account",
+      false,
+      true
+    ],
+    [
+      "Auto-submit eligible LinkedIn Easy Apply applications (Pro and Max)",
+      false,
+      true
+    ]
+  ],
+  "summary": "Preview your local form mappings and resolve manual checks. The hosted Tau service fills supported LinkedIn Easy Apply forms and submits applications from your connected account. [Tau Easy Apply documentation](https://get-tau.com/linkedin-easy-apply-automation)",
+  "manual": "List the target fields and match each one to a fact you approve for that form. Check required fields, conflicting candidates and sensitive values before typing into the form.",
+  "connection": "The local skills read a supplied JSON inventory and print Markdown. The hosted LinkedIn Easy Apply workflow runs separately through Tau on your connected LinkedIn account.",
+  "overview": "Application autofill starts with knowing exactly which facts can go into which fields. The dry run takes a manually prepared, local inventory of the form, candidate facts and their approval scopes. The scripts read only that file.\n\n- [Application Field Map](skills/application-field-map/SKILL.md) shows approved values and source IDs when one eligible candidate matches the field.\n- [Application Field Review](skills/application-field-review/SKILL.md) produces a checklist of required fields and flagged mappings without printing profile values.",
+  "quick_start_heading": "Preview and check a synthetic application inventory",
+  "quick_start": "Run from the repository root with Python 3.9 or newer.\n\n```sh\npython3 -B skills/application-field-map/scripts/map_fields.py examples/application.json\npython3 -B skills/application-field-review/scripts/review_fields.py examples/application.json\n```\n\nThe [field map](examples/field-map.md) maps two of six fields. The [review](examples/field-review.md) lists four checks, with three unresolved: the office preference has two approved candidates, the earliest start week has no candidate, and the private field is withheld.",
+  "installed_audit": "Copy the [synthetic inventory](examples/application.json) into a working folder and open Claude Code there.\n\n> Use the application-field-map skill with application.json. Run the bundled script and return its full Markdown.\n\n> Use the application-field-review skill with application.json. Run the bundled script and return its full Markdown.\n\nCompare with the [examples and recorded Claude Code responses](examples/README.md).",
+  "skills": [
+    {
+      "path": "skills/application-field-map/SKILL.md",
+      "name": "Application Field Map",
+      "ask": "Which exact form fields map to an approved fact?",
+      "output": "A dry-run table with status, approved value, and source ID."
+    },
+    {
+      "path": "skills/application-field-review/SKILL.md",
+      "name": "Application Field Review",
+      "ask": "Which fields need private or manual review before I fill the form?",
+      "output": "A checklist of required fields and flagged mappings with suggested next steps."
+    }
+  ],
+  "exports": [
+    {
+      "task": "Prepare the target inventory",
+      "report": "Form fields, mappings and facts with scoped approvals",
+      "example": "examples/application.json"
+    },
+    {
+      "task": "Preview scoped mappings",
+      "report": "Field map with approved values and source IDs",
+      "example": "examples/field-map.md"
+    },
+    {
+      "task": "Review what needs attention",
+      "report": "Checklist without profile values",
+      "example": "examples/field-review.md"
+    }
+  ],
+  "export_note": "Use the [local JSON inventory format](skills/application-field-map/references/form-inventory.md) and choose public-safe IDs for the form, fields, facts, and sources.",
+  "csv_workflow": "Run the map first and inspect the approved values. Use the review to resolve uncertain or missing fields in your own records before filling the target form yourself.",
+  "connector_workflow": "Tau finds matching LinkedIn Easy Apply jobs, fills supported forms from your resume and previous answers, and waits for information it needs from you. You approve each application by default. You can enable Autopilot on Pro and Max. [Tau Easy Apply automation](https://get-tau.com/linkedin-easy-apply-automation)",
+  "connect_steps": "1. Choose a [Tau plan](https://get-tau.com/pricing) and connect your LinkedIn account in Tau.\n2. Provide your reviewed resume and answer questions Tau sends you.\n3. Approve matching Easy Apply jobs or enable Autopilot on an eligible plan.\n\nSee the [connection guide](connector/README.md).",
+  "trust": "Keep real form inventories and maps in your private workspace. Use non-sensitive aliases and classify private fields and facts before running either skill. LinkedIn prohibits unauthorized software that automates site activity. Tau discloses a risk of LinkedIn account restrictions when using its hosted automation. [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a1341543) · [Tau Easy Apply documentation](https://get-tau.com/linkedin-easy-apply-automation)",
+  "limits": "The scripts accept a manually prepared JSON inventory with text, integer and boolean values. They depend on the sensitivity labels and approvals you supply. The map prints eligible non-sensitive values, so review it before sharing. The local workflow ends with a review and manual entry. Hosted Tau applies through LinkedIn Easy Apply.",
+  "faq": [
+    {
+      "question": "How can I preview job application autofill?",
+      "answer": "Record the target form and field IDs, list the candidate facts, and approve each permitted form and field pair. Run the field map to see the permitted values with their source IDs."
+    },
+    {
+      "question": "Can I reuse an approval from another application form?",
+      "answer": "Each approval uses the exact form and field IDs. Add approval for the new pair after reviewing the fact in that context."
+    },
+    {
+      "question": "What happens if more than one candidate is approved?",
+      "answer": "The mapping is marked ambiguous, and the values stay out of both reports. Choose one approved fact for the target field and rerun the map."
+    },
+    {
+      "question": "How are sensitive fields handled?",
+      "answer": "Mark sensitive fields and facts when preparing the inventory. If a field or any of its listed facts is marked sensitive, both reports show its public-safe field ID and Withheld status. The value, source ID, and label stay private."
+    },
+    {
+      "question": "How does the hosted Tau service handle Easy Apply?",
+      "answer": "Tau uses your resume and prior answers to fill supported LinkedIn Easy Apply forms and asks you for missing information. Approval is the default, with optional Autopilot on Pro and Max. LinkedIn prohibits unauthorized software that automates site activity. Tau discloses a risk of LinkedIn account restrictions when using its hosted automation. [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a1341543) · [Tau Easy Apply documentation](https://get-tau.com/linkedin-easy-apply-automation)"
+    }
+  ],
+  "contributing": "Include a synthetic form inventory, the command you ran, and expected and actual output. Read the [verification guide](tests/README.md).",
+  "related": [
+    {
+      "name": "Tau LinkedIn Easy Apply Skills",
+      "url": "https://github.com/ArsenOria/tau-linkedin-easy-apply-skills",
+      "why": "Prepare evidence-backed screening answers and review missing fields for LinkedIn Easy Apply."
+    },
+    {
+      "name": "Tau Application History Skills",
+      "url": "https://github.com/ArsenOria/tau-application-history-skills",
+      "why": "Reconcile job search snapshots and report observed outcomes over time."
+    },
+    {
+      "name": "Tau Cover Letter Skills",
+      "url": "https://github.com/ArsenOria/tau-cover-letter-skills",
+      "why": "Prepare or review a cover letter with approved facts and job evidence."
+    }
+  ]
+}

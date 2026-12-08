@@ -1,0 +1,136 @@
+{
+  "form_id": "DEMO-17",
+  "fields": [
+    {
+      "id": "public-name",
+      "label": "Display name",
+      "kind": "text",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "id": "location-choice",
+      "label": "Office preference",
+      "kind": "text",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "id": "start-week",
+      "label": "Earliest start week",
+      "kind": "text",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "id": "manual-identity",
+      "label": "Private identifier",
+      "kind": "text",
+      "required": true,
+      "sensitive": true
+    },
+    {
+      "id": "experience",
+      "label": "Whole years of project work",
+      "kind": "integer",
+      "required": false,
+      "sensitive": false
+    },
+    {
+      "id": "site-note",
+      "label": "Optional worksite note",
+      "kind": "text",
+      "required": false,
+      "sensitive": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "source_id": "PROFILE-01",
+      "kind": "text",
+      "sensitive": false,
+      "approved_for": [
+        {
+          "form_id": "DEMO-18",
+          "field_id": "public-name"
+        }
+      ],
+      "value": "Avery Example"
+    },
+    {
+      "id": "F2",
+      "source_id": "PROFILE-02",
+      "kind": "text",
+      "sensitive": false,
+      "approved_for": [
+        {
+          "form_id": "DEMO-17",
+          "field_id": "location-choice"
+        }
+      ],
+      "value": "Central office"
+    },
+    {
+      "id": "F3",
+      "source_id": "PROFILE-03",
+      "kind": "text",
+      "sensitive": false,
+      "approved_for": [
+        {
+          "form_id": "DEMO-17",
+          "field_id": "location-choice"
+        }
+      ],
+      "value": "North office"
+    },
+    {
+      "id": "F4",
+      "source_id": "PRIVATE-04",
+      "kind": "text",
+      "sensitive": true,
+      "approved_for": [],
+      "value": "SYNTHETIC-WITHHELD"
+    },
+    {
+      "id": "F5",
+      "source_id": "PROFILE-05",
+      "kind": "integer",
+      "sensitive": false,
+      "approved_for": [
+        {
+          "form_id": "DEMO-17",
+          "field_id": "experience"
+        }
+      ],
+      "value": 4
+    }
+  ],
+  "mappings": [
+    {
+      "field_id": "public-name",
+      "fact_ids": [
+        "F1"
+      ]
+    },
+    {
+      "field_id": "location-choice",
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "field_id": "manual-identity",
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "field_id": "experience",
+      "fact_ids": [
+        "F5"
+      ]
+    }
+  ]
+}
